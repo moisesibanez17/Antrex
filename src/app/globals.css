@@ -1,0 +1,114 @@
+@import '@clerk/ui/themes/shadcn.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Platform Global Default Theme */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    /* Brand settings mapping to HSL values dynamically modified per tenant */
+    --brand-primary: 220 90% 56%;  /* Blue HSL values */
+    --brand-accent: 262 83% 58%;   /* Violet HSL values */
+    --brand-primary-foreground: 0 0% 100%;
+    --brand-accent-foreground: 0 0% 100%;
+
+    --primary: var(--brand-primary);
+    --primary-foreground: var(--brand-primary-foreground);
+    --destructive: 0 84.2% 60.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 62.8% 30.6%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Tenant Custom Theme utilities */
+.bg-brand-primary {
+  background-color: hsl(var(--brand-primary));
+}
+
+.text-brand-primary {
+  color: hsl(var(--brand-primary));
+}
+
+.border-brand-primary {
+  border-color: hsl(var(--brand-primary));
+}
+
+.bg-brand-accent {
+  background-color: hsl(var(--brand-accent));
+}
+
+.text-brand-accent {
+  color: hsl(var(--brand-accent));
+}
+
+.border-brand-accent {
+  border-color: hsl(var(--brand-accent));
+}
+
+.focus-visible\:ring-brand-primary:focus-visible {
+  --tw-ring-color: hsl(var(--brand-primary));
+}
+
+/* Force Clerk modal and card containers to have a solid background */
+.cl-card,
+.cl-cardBox,
+.cl-popoverBox,
+.cl-modalContent {
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.dark .cl-card,
+.dark .cl-cardBox,
+.dark .cl-popoverBox,
+.dark .cl-modalContent {
+  background-color: hsl(var(--card)) !important;
+  opacity: 1 !important;
+}
